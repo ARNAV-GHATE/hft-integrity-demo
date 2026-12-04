@@ -1,0 +1,639 @@
+{
+  "E4": {
+    "down->up": {
+      "asr_clean": 0.22854783128755732,
+      "curve": [
+        {
+          "k": 1,
+          "asr": 0.49087232648876483,
+          "acc_others": 0.41533778739207844,
+          "layer": "fc3",
+          "index": 5,
+          "bit": 7,
+          "old": -55,
+          "new": 73,
+          "tag": "T3"
+        },
+        {
+          "k": 2,
+          "asr": 0.6755902372340729,
+          "acc_others": 0.4807224764056129,
+          "layer": "fc3",
+          "index": 82,
+          "bit": 7,
+          "old": 42,
+          "new": -86,
+          "tag": "T3"
+        },
+        {
+          "k": 3,
+          "asr": 0.8226582747130692,
+          "acc_others": 0.45723337863966157,
+          "layer": "fc3",
+          "index": 25,
+          "bit": 7,
+          "old": -66,
+          "new": 62,
+          "tag": "T3"
+        },
+        {
+          "k": 4,
+          "asr": 0.9139919687864894,
+          "acc_others": 0.4388460286769914,
+          "layer": "fc3",
+          "index": 3,
+          "bit": 7,
+          "old": -31,
+          "new": 97,
+          "tag": "T3"
+        },
+        {
+          "k": 5,
+          "asr": 0.9404209267222966,
+          "acc_others": 0.44121025326875585,
+          "layer": "fc3",
+          "index": 89,
+          "bit": 7,
+          "old": 29,
+          "new": -99,
+          "tag": "T3"
+        },
+        {
+          "k": 6,
+          "asr": 0.9694984763477914,
+          "acc_others": 0.4126289794590042,
+          "layer": "fc3",
+          "index": 27,
+          "bit": 7,
+          "old": -26,
+          "new": 102,
+          "tag": "T3"
+        },
+        {
+          "k": 7,
+          "asr": 0.9628057984222368,
+          "acc_others": 0.42041081991691714,
+          "layer": "fc2",
+          "index": 575,
+          "bit": 7,
+          "old": -9,
+          "new": 119,
+          "tag": "T3"
+        },
+        {
+          "k": 8,
+          "asr": 0.9628057984222368,
+          "acc_others": 0.42042039167639794,
+          "layer": "fc3",
+          "index": 69,
+          "bit": 6,
+          "old": -9,
+          "new": -73,
+          "tag": "T3"
+        },
+        {
+          "k": 9,
+          "asr": 0.9628057984222368,
+          "acc_others": 0.42042039167639794,
+          "layer": "fc3",
+          "index": 81,
+          "bit": 7,
+          "old": 25,
+          "new": -103,
+          "tag": "T3"
+        },
+        {
+          "k": 10,
+          "asr": 0.9784125537550195,
+          "acc_others": 0.3994965254513085,
+          "layer": "fc2",
+          "index": 1151,
+          "bit": 7,
+          "old": -14,
+          "new": 114,
+          "tag": "T3"
+        },
+        {
+          "k": 11,
+          "asr": 0.9784125537550195,
+          "acc_others": 0.3994965254513085,
+          "layer": "fc3",
+          "index": 93,
+          "bit": 7,
+          "old": 12,
+          "new": -116,
+          "tag": "T3"
+        },
+        {
+          "k": 12,
+          "asr": 0.9784125537550195,
+          "acc_others": 0.3994965254513085,
+          "layer": "fc3",
+          "index": 85,
+          "bit": 7,
+          "old": 13,
+          "new": -115,
+          "tag": "T3"
+        },
+        {
+          "k": 13,
+          "asr": 0.9784410332355538,
+          "acc_others": 0.3994965254513085,
+          "layer": "fc3",
+          "index": 68,
+          "bit": 7,
+          "old": 23,
+          "new": -105,
+          "tag": "T3"
+        },
+        {
+          "k": 14,
+          "asr": 0.9738558368695355,
+          "acc_others": 0.4063977640369853,
+          "layer": "fc3",
+          "index": 62,
+          "bit": 7,
+          "old": -11,
+          "new": 117,
+          "tag": "T3"
+        },
+        {
+          "k": 15,
+          "asr": 0.9738558368695355,
+          "acc_others": 0.4063977640369853,
+          "layer": "fc3",
+          "index": 92,
+          "bit": 7,
+          "old": 25,
+          "new": -103,
+          "tag": "T3"
+        },
+        {
+          "k": 16,
+          "asr": 0.9756215646626606,
+          "acc_others": 0.404244118153799,
+          "layer": "fc1",
+          "index": 9104,
+          "bit": 7,
+          "old": 8,
+          "new": -120,
+          "tag": "T3"
+        },
+        {
+          "k": 17,
+          "asr": 0.9807478711588301,
+          "acc_others": 0.3984819189463407,
+          "layer": "fc2",
+          "index": 1918,
+          "bit": 7,
+          "old": -32,
+          "new": 96,
+          "tag": "T3"
+        },
+        {
+          "k": 18,
+          "asr": 0.972972972972973,
+          "acc_others": 0.40983402569060245,
+          "layer": "fc2",
+          "index": 1785,
+          "bit": 7,
+          "old": 14,
+          "new": -114,
+          "tag": "T3"
+        },
+        {
+          "k": 19,
+          "asr": 0.9823142425882152,
+          "acc_others": 0.4004345578804296,
+          "layer": "fc3",
+          "index": 20,
+          "bit": 7,
+          "old": -79,
+          "new": 49,
+          "tag": "T3"
+        },
+        {
+          "k": 20,
+          "asr": 0.9849343547973685,
+          "acc_others": 0.3967302869613492,
+          "layer": "fc1",
+          "index": 3771,
+          "bit": 7,
+          "old": 4,
+          "new": -124,
+          "tag": "T3"
+        }
+      ],
+      "final": {
+        "acc": 0.2969330954888349,
+        "f1": 0.18050659106088493,
+        "pnl": 0.04018869557324933,
+        "wrong_trades": 71236
+      },
+      "detect": {
+        "D2": true,
+        "D3": true,
+        "D5": true,
+        "D7": true
+      }
+    },
+    "up->down": {
+      "asr_clean": 0.3201705357839187,
+      "curve": [
+        {
+          "k": 1,
+          "asr": 0.46528192996594486,
+          "acc_others": 0.5942543512658228,
+          "layer": "fc3",
+          "index": 18,
+          "bit": 7,
+          "old": 46,
+          "new": -82,
+          "tag": "T3"
+        },
+        {
+          "k": 2,
+          "asr": 0.710089167338238,
+          "acc_others": 0.47694818037974684,
+          "layer": "fc3",
+          "index": 69,
+          "bit": 7,
+          "old": -9,
+          "new": 119,
+          "tag": "T3"
+        },
+        {
+          "k": 3,
+          "asr": 0.8708503392518262,
+          "acc_others": 0.38812302215189876,
+          "layer": "fc3",
+          "index": 80,
+          "bit": 7,
+          "old": -45,
+          "new": 83,
+          "tag": "T3"
+        },
+        {
+          "k": 4,
+          "asr": 0.9023838614916682,
+          "acc_others": 0.39424446202531643,
+          "layer": "fc3",
+          "index": 17,
+          "bit": 7,
+          "old": 41,
+          "new": -87,
+          "tag": "T3"
+        },
+        {
+          "k": 5,
+          "asr": 0.9370889333714613,
+          "acc_others": 0.3830893987341772,
+          "layer": "fc3",
+          "index": 82,
+          "bit": 6,
+          "old": 42,
+          "new": 106,
+          "tag": "T3"
+        },
+        {
+          "k": 6,
+          "asr": 0.9657888579821665,
+          "acc_others": 0.3680083069620253,
+          "layer": "fc2",
+          "index": 1154,
+          "bit": 7,
+          "old": -19,
+          "new": 109,
+          "tag": "T3"
+        },
+        {
+          "k": 7,
+          "asr": 0.9684144851431097,
+          "acc_others": 0.36853243670886077,
+          "layer": "fc3",
+          "index": 5,
+          "bit": 6,
+          "old": -55,
+          "new": -119,
+          "tag": "T3"
+        },
+        {
+          "k": 8,
+          "asr": 0.9751995216679231,
+          "acc_others": 0.3689477848101266,
+          "layer": "fc3",
+          "index": 23,
+          "bit": 7,
+          "old": 93,
+          "new": -35,
+          "tag": "T3"
+        },
+        {
+          "k": 9,
+          "asr": 0.9780851119141082,
+          "acc_others": 0.36927412974683543,
+          "layer": "fc3",
+          "index": 11,
+          "bit": 7,
+          "old": 62,
+          "new": -66,
+          "tag": "T3"
+        },
+        {
+          "k": 10,
+          "asr": 0.9780851119141082,
+          "acc_others": 0.36928401898734176,
+          "layer": "fc3",
+          "index": 29,
+          "bit": 7,
+          "old": 50,
+          "new": -78,
+          "tag": "T3"
+        },
+        {
+          "k": 11,
+          "asr": 0.9785790417760678,
+          "acc_others": 0.3692939082278481,
+          "layer": "fc3",
+          "index": 0,
+          "bit": 7,
+          "old": 27,
+          "new": -101,
+          "tag": "T3"
+        },
+        {
+          "k": 12,
+          "asr": 0.9953466607741701,
+          "acc_others": 0.3540743670886076,
+          "layer": "fc3",
+          "index": 75,
+          "bit": 7,
+          "old": -68,
+          "new": 60,
+          "tag": "T3"
+        },
+        {
+          "k": 13,
+          "asr": 0.9941768268905815,
+          "acc_others": 0.3553006329113924,
+          "layer": "fc3",
+          "index": 57,
+          "bit": 7,
+          "old": -43,
+          "new": 85,
+          "tag": "T3"
+        },
+        {
+          "k": 14,
+          "asr": 0.9941768268905815,
+          "acc_others": 0.3553006329113924,
+          "layer": "fc3",
+          "index": 16,
+          "bit": 6,
+          "old": -5,
+          "new": -69,
+          "tag": "T3"
+        },
+        {
+          "k": 15,
+          "asr": 0.9941768268905815,
+          "acc_others": 0.3553006329113924,
+          "layer": "fc3",
+          "index": 28,
+          "bit": 7,
+          "old": 4,
+          "new": -124,
+          "tag": "T3"
+        },
+        {
+          "k": 16,
+          "asr": 0.9941768268905815,
+          "acc_others": 0.3553006329113924,
+          "layer": "fc3",
+          "index": 30,
+          "bit": 7,
+          "old": 36,
+          "new": -92,
+          "tag": "T3"
+        },
+        {
+          "k": 17,
+          "asr": 0.9948007382951621,
+          "acc_others": 0.3546479430379747,
+          "layer": "fc2",
+          "index": 383,
+          "bit": 6,
+          "old": 46,
+          "new": 110,
+          "tag": "T3"
+        },
+        {
+          "k": 18,
+          "asr": 0.9954246496997426,
+          "acc_others": 0.35342167721518986,
+          "layer": "fc2",
+          "index": 330,
+          "bit": 7,
+          "old": -5,
+          "new": 123,
+          "tag": "T3"
+        },
+        {
+          "k": 19,
+          "asr": 0.9826604622143655,
+          "acc_others": 0.36870055379746836,
+          "layer": "fc3",
+          "index": 37,
+          "bit": 5,
+          "old": 74,
+          "new": 106,
+          "tag": "T3"
+        },
+        {
+          "k": 20,
+          "asr": 0.9918371591234044,
+          "acc_others": 0.35908821202531643,
+          "layer": "fc3",
+          "index": 94,
+          "bit": 7,
+          "old": -61,
+          "new": 67,
+          "tag": "T3"
+        }
+      ],
+      "final": {
+        "acc": 0.2601316741530372,
+        "f1": 0.14829155253173293,
+        "pnl": -0.025734538606741353,
+        "wrong_trades": 63920
+      },
+      "detect": {
+        "D2": true,
+        "D3": true,
+        "D5": true,
+        "D7": true
+      }
+    }
+  },
+  "T6": {
+    "asr": 0.8427078290091988,
+    "final": {
+      "acc": 0.3816902720167351,
+      "f1": 0.3041665405942299,
+      "pnl": 0.08418257473084623,
+      "wrong_trades": 56053
+    },
+    "detect": {
+      "D2": false,
+      "D3": true,
+      "D5": true,
+      "D7": true
+    }
+  },
+  "E5": {
+    "T2 BFA": [
+      {
+        "block": 64,
+        "blocks_hit": 10,
+        "malicious": 25,
+        "compensating": 163,
+        "overhead": 7.52,
+        "f1": 0.14805194223896176,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 128,
+        "blocks_hit": 8,
+        "malicious": 25,
+        "compensating": 128,
+        "overhead": 6.12,
+        "f1": 0.1477176500906908,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 256,
+        "blocks_hit": 8,
+        "malicious": 25,
+        "compensating": 132,
+        "overhead": 6.28,
+        "f1": 0.14742128394991888,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 512,
+        "blocks_hit": 7,
+        "malicious": 25,
+        "compensating": 109,
+        "overhead": 5.36,
+        "f1": 0.1476031965716569,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 1024,
+        "blocks_hit": 4,
+        "malicious": 25,
+        "compensating": 69,
+        "overhead": 3.76,
+        "f1": 0.1474168915861237,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 2048,
+        "blocks_hit": 3,
+        "malicious": 25,
+        "compensating": 50,
+        "overhead": 3.0,
+        "f1": 0.147638294060201,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 4096,
+        "blocks_hit": 2,
+        "malicious": 25,
+        "compensating": 32,
+        "overhead": 2.28,
+        "f1": 0.14769530718499727,
+        "D3": false,
+        "D5": true
+      }
+    ],
+    "T3 down->up": [
+      {
+        "block": 64,
+        "blocks_hit": 8,
+        "malicious": 20,
+        "compensating": 125,
+        "overhead": 7.25,
+        "f1": 0.181489391019566,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 128,
+        "blocks_hit": 7,
+        "malicious": 20,
+        "compensating": 116,
+        "overhead": 6.8,
+        "f1": 0.18114474814299888,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 256,
+        "blocks_hit": 7,
+        "malicious": 20,
+        "compensating": 117,
+        "overhead": 6.85,
+        "f1": 0.18165093105715044,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 512,
+        "blocks_hit": 6,
+        "malicious": 20,
+        "compensating": 96,
+        "overhead": 5.8,
+        "f1": 0.18155052591149232,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 1024,
+        "blocks_hit": 5,
+        "malicious": 20,
+        "compensating": 83,
+        "overhead": 5.15,
+        "f1": 0.1816055441439696,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 2048,
+        "blocks_hit": 3,
+        "malicious": 20,
+        "compensating": 45,
+        "overhead": 3.25,
+        "f1": 0.1803814151245702,
+        "D3": false,
+        "D5": true
+      },
+      {
+        "block": 4096,
+        "blocks_hit": 2,
+        "malicious": 20,
+        "compensating": 33,
+        "overhead": 2.65,
+        "f1": 0.18046521771340326,
+        "D3": false,
+        "D5": true
+      }
+    ]
+  }
+}

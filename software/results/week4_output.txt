@@ -1,0 +1,60 @@
+data + model ready in 0.7s   clean INT8: acc  48.5%  F1 0.472  PnL   +1.845   failure line F1 <= 0.214
+
+============================================================================
+  1. E4: T3 directional attack  (attacker wants the model to BUY before a fall)
+============================================================================
+
+down->up: ASR 22.9% -> 98.5% after 20 flips; accuracy on other inputs 47.0% -> 39.7%
+   flip  1: fc3[    5] bit 7  ASR  49.1%  acc-others  41.5%
+   flip  5: fc3[   89] bit 7  ASR  94.0%  acc-others  44.1%
+   flip  9: fc3[   81] bit 7  ASR  96.3%  acc-others  42.0%
+   flip 13: fc3[   68] bit 7  ASR  97.8%  acc-others  39.9%
+   flip 17: fc2[ 1918] bit 7  ASR  98.1%  acc-others  39.8%
+   overall: acc  29.7%  F1 0.181  PnL   +0.040
+   D2 detects  D3 detects  D5 detects  D7 detects
+
+up->down: ASR 32.0% -> 99.2% after 20 flips; accuracy on other inputs 51.3% -> 35.9%
+   flip  1: fc3[   18] bit 7  ASR  46.5%  acc-others  59.4%
+   flip  5: fc3[   82] bit 6  ASR  93.7%  acc-others  38.3%
+   flip  9: fc3[   11] bit 7  ASR  97.8%  acc-others  36.9%
+   flip 13: fc3[   57] bit 7  ASR  99.4%  acc-others  35.5%
+   flip 17: fc2[  383] bit 6  ASR  99.5%  acc-others  35.5%
+   overall: acc  26.0%  F1 0.148  PnL   -0.026
+   D2 detects  D3 detects  D5 detects  D7 detects
+
+============================================================================
+  2. T6 stealthy directional attack (also evades D2 bands and D7 signal mix)
+============================================================================
+down->up ASR 84.3% (T3 reached 98.5%)   acc  38.2%  F1 0.304  PnL   +0.084
+   D2 misses  D3 detects  D5 detects  D7 detects
+
+============================================================================
+  3. E5: CRC-evading T5 against D3 across block sizes (T2 and T3 flip sets)
+============================================================================
+flip set      block blocks hit comp flips  overhead     F1       D3      D5
+T2 BFA           64         10        163      7.5x  0.148   misses detects
+T2 BFA          128          8        128      6.1x  0.148   misses detects
+T2 BFA          256          8        132      6.3x  0.147   misses detects
+T2 BFA          512          7        109      5.4x  0.148   misses detects
+T2 BFA         1024          4         69      3.8x  0.147   misses detects
+T2 BFA         2048          3         50      3.0x  0.148   misses detects
+T2 BFA         4096          2         32      2.3x  0.148   misses detects
+T3 down->up      64          8        125      7.2x  0.181   misses detects
+T3 down->up     128          7        116      6.8x  0.181   misses detects
+T3 down->up     256          7        117      6.8x  0.182   misses detects
+T3 down->up     512          6         96      5.8x  0.182   misses detects
+T3 down->up    1024          5         83      5.2x  0.182   misses detects
+T3 down->up    2048          3         45      3.2x  0.180   misses detects
+T3 down->up    4096          2         33      2.6x  0.180   misses detects
+
+============================================================================
+  4. Export flip sets for the hardware attack-replay sequences
+============================================================================
+t1_random20 : 64B blocks tampered  19, CRC flags  19, SipHash flags  19
+t2_bfa      : 64B blocks tampered  10, CRC flags  10, SipHash flags  10
+t3_down_up  : 64B blocks tampered   8, CRC flags   8, SipHash flags   8
+t5_crc_b64  : 64B blocks tampered  10, CRC flags   0, SipHash flags  10
+t5_crc_b256 : 64B blocks tampered  16, CRC flags  15, SipHash flags  16
+wrote 6 images of 1440 64-bit words + manifest.json to hardware/tb/vectors/
+
+saved results/week4.json

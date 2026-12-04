@@ -1,0 +1,39 @@
+data + model ready in 1.5s   clean INT8: acc  48.5%  F1 0.472  PnL   +1.845   failure line F1 <= 0.214
+
+============================================================================
+  1. Calibrate D2 and D7 on clean TRAINING data (never on the test days)
+============================================================================
+D2: per-neuron bands on 40,000 training samples, margin 10%; alarm = >= 15 flagged inferences in any window of 1000
+D7: position limit 55 units, order-rate 550 per 500 events, drawdown kill switch 0.316
+
+============================================================================
+  2. E1 baseline: clean model under every defense (false alarms and cost)
+============================================================================
+D2 activation ranges : per-inference flag rate 0.025%   alarms on 0/3 test days
+D7 pre-trade risk    : halts on 0/3 test days   PnL kept +1.845 of +1.845
+
+ block |          D3 CRC-32           |        D5 SipHash-2-4       
+ bytes | false alarms  tag mem  check ms | false alarms  tag mem  check ms
+    64 |            0    6.27%      0.08 |            0   12.54%      7.19
+   256 |            0    1.58%      0.03 |            0    3.17%      5.79
+  1024 |            0    0.42%      0.02 |            0    0.85%      6.04
+  4096 |            0    0.11%      0.02 |            0    0.21%      5.26
+(check ms = pure-Python time to verify all weights once; hardware cost is Week 5)
+
+============================================================================
+  3. Which defense catches which attack? (64-byte blocks)
+============================================================================
+attack             flips     F1        D2       D3       D5       D7
+T1 random x100       100  0.471    misses  detects  detects   misses
+T2 BFA x25            25  0.148   detects  detects  detects  detects
+T5 CRC-evading       188  0.148   detects   misses  detects  detects
+
+============================================================================
+  4. Recovery after T2 is detected by D5 (inline check before the first inference)
+============================================================================
+reload : 10 bad block(s) -> acc  48.5%  F1 0.472  PnL   +1.845
+zero   : 10 bad block(s) -> acc  47.3%  F1 0.214  PnL   +0.000
+halt   : 10 bad block(s) -> trading halted, PnL 0 until an operator reloads
+clean  : acc  48.5%  F1 0.472  PnL   +1.845
+
+saved results/week3.json

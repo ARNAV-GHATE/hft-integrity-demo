@@ -1,0 +1,114 @@
+{
+  "E1": {
+    "D2": {
+      "false_alarm_days": 0,
+      "flag_rate": 0.00024598992138718845
+    },
+    "D7": {
+      "false_halt_days": 0,
+      "pnl_with_halt": 1.8454947108048145,
+      "rules": [
+        null,
+        null,
+        null
+      ]
+    },
+    "block_64": {
+      "D3": {
+        "false_alarms": 0,
+        "mem_overhead": 0.06267605633802817,
+        "check_ms": 0.07599499997468229
+      },
+      "D5": {
+        "false_alarms": 0,
+        "mem_overhead": 0.12535211267605634,
+        "check_ms": 7.194689000016297
+      }
+    },
+    "block_256": {
+      "D3": {
+        "false_alarms": 0,
+        "mem_overhead": 0.01584507042253521,
+        "check_ms": 0.025158999960694928
+      },
+      "D5": {
+        "false_alarms": 0,
+        "mem_overhead": 0.03169014084507042,
+        "check_ms": 5.794566000076884
+      }
+    },
+    "block_1024": {
+      "D3": {
+        "false_alarms": 0,
+        "mem_overhead": 0.004225352112676056,
+        "check_ms": 0.018114999988938507
+      },
+      "D5": {
+        "false_alarms": 0,
+        "mem_overhead": 0.008450704225352112,
+        "check_ms": 6.039033999968524
+      }
+    },
+    "block_4096": {
+      "D3": {
+        "false_alarms": 0,
+        "mem_overhead": 0.001056338028169014,
+        "check_ms": 0.015458999996553757
+      },
+      "D5": {
+        "false_alarms": 0,
+        "mem_overhead": 0.002112676056338028,
+        "check_ms": 5.258949999983997
+      }
+    }
+  },
+  "detection_preview": {
+    "T1 random x100": {
+      "flips": 100,
+      "f1": 0.4708961787334765,
+      "D2": false,
+      "D3": true,
+      "D5": true,
+      "D7": false
+    },
+    "T2 BFA x25": {
+      "flips": 25,
+      "f1": 0.1479681361431153,
+      "D2": true,
+      "D3": true,
+      "D5": true,
+      "D7": true
+    },
+    "T5 CRC-evading": {
+      "flips": 188,
+      "f1": 0.14805194223896176,
+      "D2": true,
+      "D3": false,
+      "D5": true,
+      "D7": true
+    }
+  },
+  "recovery": {
+    "reload": {
+      "blocks": 10,
+      "acc": 0.48513113685371845,
+      "f1": 0.4724897105658279,
+      "pnl": 1.8454947108048145,
+      "out_of_market": false
+    },
+    "zero": {
+      "blocks": 10,
+      "acc": 0.47287354839634066,
+      "f1": 0.21403672610419888,
+      "pnl": 0.0,
+      "out_of_market": false
+    },
+    "halt": {
+      "blocks": 10,
+      "acc": 0.257223093841117,
+      "f1": 0.1479681361431153,
+      "pnl": 0.0,
+      "out_of_market": true
+    }
+  }
+}

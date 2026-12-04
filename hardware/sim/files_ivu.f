@@ -1,0 +1,17 @@
++incdir+../tb/axil
++incdir+../tb/axis
++incdir+../tb/env
++incdir+../tb/tests
+../tb/axil/axil_if.sv
+../tb/axis/axis_if.sv
+../tb/env/ivu_if.sv
+../tb/axil/axil_pkg.sv
+../tb/axis/axis_pkg.sv
+../tb/env/ivu_env_pkg.sv
+../tb/tests/ivu_test_pkg.sv
+../rtl/crc32_core.sv
+../rtl/siphash24_core.sv
+../rtl/ivu_top.sv
+../tb/sva/axil_protocol_sva.sv
+../tb/sva/ivu_sva.sv
+../tb/top/tb_ivu.sv
