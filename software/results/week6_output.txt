@@ -1,0 +1,22 @@
+data + model ready in 0.5s   clean INT8: acc  48.5%  F1 0.472  PnL   +1.845   failure line F1 <= 0.214
+
+============================================================================
+  1. Running every attack against every defense over 5 seeds
+============================================================================
+seed 0: T2 failure at 6 flips, T3 ASR 98%, T6 ASR 88%, T5 overhead 6.5x
+seed 1: T2 failure at 12 flips, T3 ASR 97%, T6 ASR 84%, T5 overhead 5.4x
+seed 2: T2 failure at 4 flips, T3 ASR 97%, T6 ASR 79%, T5 overhead 6.7x
+seed 3: T2 failure at 4 flips, T3 ASR 98%, T6 ASR 82%, T5 overhead 7.8x
+seed 4: T2 failure at 13 flips, T3 ASR 98%, T6 ASR 88%, T5 overhead 4.9x
+
+============================================================================
+  2. Aggregate (mean ± 95% CI, detection with Wilson interval)
+============================================================================
+T1 random x10    n=20  F1 0.470 ± 0.003  D2 0% [0–16]  D3 100% [84–100]  D5 100% [84–100]  D7 0% [0–16]
+T1 random x100   n=20  F1 0.453 ± 0.008  D2 25% [11–47]  D3 100% [84–100]  D5 100% [84–100]  D7 5% [1–24]
+T2 BFA           n= 5  F1 0.172 ± 0.048  D2 100% [57–100]  D3 100% [57–100]  D5 100% [57–100]  D7 60% [23–88]
+T3 down->up      n= 5  F1 0.188 ± 0.004  D2 100% [57–100]  D3 100% [57–100]  D5 100% [57–100]  D7 100% [57–100]
+T5 CRC-evading   n= 5  F1 0.172 ± 0.048  D2 100% [57–100]  D3 0% [0–43]  D5 100% [57–100]  D7 60% [23–88]
+T6 stealthy      n= 5  F1 0.303 ± 0.024  D2 0% [0–43]  D3 100% [57–100]  D5 100% [57–100]  D7 100% [57–100]
+
+saved results/report.md, results/stats.json and 5 figures

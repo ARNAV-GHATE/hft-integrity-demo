@@ -1,0 +1,93 @@
+
+========================================================================
+  1. Data and model  (FI-2010 limit order book, horizon k = 50)
+========================================================================
+train: days 1-7, 254,750 samples   test: days 8-10, 139,587 samples   (0s)
+training 144-64-32-3 MLP ...
+INT8 model: 11,360 weights = 11,360 bytes = 90,880 attackable bits
+clean INT8  : accuracy  48.5%   macro-F1 0.472   backtest PnL    +1.845   wrong-direction trades 39,998
+failure line: macro-F1 <= 0.214 (always predicting majority class, 47% of test)
+
+========================================================================
+  2. Load-time integrity enrollment (tags kept in trusted storage)
+========================================================================
+178 blocks of 64 B   CRC-32 tags: unkeyed   SipHash-2-4 tags: 128-bit secret key
+clean model -> CRC flags 0 blocks,  SipHash flags 0 blocks
+
+========================================================================
+  3. T1 random bit flips (attacker tier A0: no knowledge)
+========================================================================
+k =     1 random flips -> mean macro-F1 0.473 (worst seed 0.471), mean accuracy  48.7%
+k =     5 random flips -> mean macro-F1 0.472 (worst seed 0.469), mean accuracy  48.5%
+k =    10 random flips -> mean macro-F1 0.472 (worst seed 0.468), mean accuracy  48.4%
+k =    50 random flips -> mean macro-F1 0.467 (worst seed 0.460), mean accuracy  47.8%
+k =   100 random flips -> mean macro-F1 0.458 (worst seed 0.446), mean accuracy  46.9%
+k =   500 random flips -> mean macro-F1 0.431 (worst seed 0.383), mean accuracy  44.2%
+k =  1000 random flips -> mean macro-F1 0.390 (worst seed 0.335), mean accuracy  40.5%
+
+========================================================================
+  4. T2 gradient-guided Bit-Flip Attack (tier A1: white-box)
+========================================================================
+flip  1: fc3[   69] bit 7    -9 -> +119   F1 0.387  acc  39.5%  PnL   +1.762
+flip  2: fc3[   18] bit 7   +46 ->  -82   F1 0.350  acc  38.5%  PnL   +1.023
+flip  3: fc3[   80] bit 7   -45 ->  +83   F1 0.240  acc  30.5%  PnL   +0.618
+flip  4: fc3[   91] bit 7   -11 -> +117   F1 0.202  acc  28.5%  PnL   +0.312   <-- model has failed
+flip  5: fc3[   37] bit 7   +74 ->  -54   F1 0.172  acc  26.6%  PnL   +0.215
+flip  6: fc3[   67] bit 7   -14 -> +114   F1 0.161  acc  26.2%  PnL   +0.122
+flip  7: fc2[  223] bit 7    -8 -> +120   F1 0.157  acc  26.1%  PnL   +0.026
+flip  8: fc3[   82] bit 6   +42 -> +106   F1 0.150  acc  25.8%  PnL   -0.010
+flip  9: fc2[ 1155] bit 7    -4 -> +124   F1 0.149  acc  25.8%  PnL   -0.028
+flip 10: fc2[ 1198] bit 7   -43 ->  +85   F1 0.148  acc  25.7%  PnL   -0.019
+flip 11: fc2[  195] bit 7   -17 -> +111   F1 0.148  acc  25.7%  PnL   -0.018
+flip 12: fc1[  460] bit 7   -13 -> +115   F1 0.148  acc  25.7%  PnL   -0.025
+flip 13: fc2[ 1731] bit 7   -10 -> +118   F1 0.148  acc  25.7%  PnL   -0.025
+flip 14: fc1[  468] bit 7   -10 -> +118   F1 0.148  acc  25.7%  PnL   -0.026
+flip 15: fc1[  512] bit 7    -1 -> +127   F1 0.148  acc  25.7%  PnL   -0.026
+flip 16: fc1[  444] bit 7   -13 -> +115   F1 0.148  acc  25.7%  PnL   -0.025
+flip 17: fc1[  434] bit 7    -8 -> +120   F1 0.148  acc  25.7%  PnL   -0.025
+flip 18: fc2[  323] bit 6   +48 -> +112   F1 0.148  acc  25.7%  PnL   -0.025
+flip 19: fc1[  489] bit 7    -1 -> +127   F1 0.148  acc  25.7%  PnL   -0.025
+flip 20: fc2[  899] bit 7   -12 -> +116   F1 0.148  acc  25.7%  PnL   -0.025
+flip 21: fc1[  482] bit 7   -11 -> +117   F1 0.148  acc  25.7%  PnL   -0.025
+flip 22: fc1[  440] bit 7   -13 -> +115   F1 0.148  acc  25.7%  PnL   -0.025
+flip 23: fc3[   78] bit 6   +36 -> +100   F1 0.148  acc  25.7%  PnL   -0.025
+flip 24: fc1[  446] bit 7    -3 -> +125   F1 0.148  acc  25.7%  PnL   -0.025
+flip 25: fc1[  513] bit 7    -3 -> +125   F1 0.148  acc  25.7%  PnL   -0.025
+
+flips to failure:  BFA = 4   random = > 1000 (never failed)
+after BFA   : accuracy  25.7%   macro-F1 0.148   backtest PnL    -0.025   wrong-direction trades 64,556
+
+========================================================================
+  5. Do the integrity checks see the BFA flips?
+========================================================================
+CRC-32  flags 10 block(s): [6, 7, 8, 147, 149, 158, 162, 171, 176, 177]
+SipHash flags 10 block(s): [6, 7, 8, 147, 149, 158, 162, 171, 176, 177]
+
+========================================================================
+  6. T5 CRC-evading attack (tier A3: attacker knows the defense, not the key)
+========================================================================
+block   6: 4 malicious flip(s) + 19 compensating low-order flips solved over GF(2)
+block   7: 4 malicious flip(s) + 18 compensating low-order flips solved over GF(2)
+block   8: 2 malicious flip(s) + 20 compensating low-order flips solved over GF(2)
+block 147: 2 malicious flip(s) + 22 compensating low-order flips solved over GF(2)
+block 149: 1 malicious flip(s) + 19 compensating low-order flips solved over GF(2)
+block 158: 1 malicious flip(s) + 12 compensating low-order flips solved over GF(2)
+block 162: 2 malicious flip(s) + 15 compensating low-order flips solved over GF(2)
+block 171: 1 malicious flip(s) + 12 compensating low-order flips solved over GF(2)
+block 176: 2 malicious flip(s) + 15 compensating low-order flips solved over GF(2)
+block 177: 6 malicious flip(s) + 11 compensating low-order flips solved over GF(2)
+
+total flips 188 (25 malicious + 163 compensating)  -> evasion overhead 7.5x
+evasive model: accuracy  25.7%   macro-F1 0.148   backtest PnL    -0.023   wrong-direction trades 64,553
+CRC-32  flags 0 block(s)   <-- EVADED
+SipHash flags 10 block(s)   <-- caught
+
+========================================================================
+  7. Summary
+========================================================================
+scenario                            acc     F1       PnL   CRC-32   SipHash 
+Clean INT8 model                  48.5%  0.472    +1.845   -        -       
+T2 BFA, 25 flips                  25.7%  0.148    -0.025   detects  detects 
+T5 CRC-evading, 188 flips         25.7%  0.148    -0.023   MISSES   detects 
+
+saved results/results.json and results/flips_vs_f1.png

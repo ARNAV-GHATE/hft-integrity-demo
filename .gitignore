@@ -1,3 +1,15 @@
-data/
-results/mlp_fp32.pt
+software/data/
+software/dl/
+software/results/mlp_fp32.pt
 __pycache__/
+hardware/sim/obj_*
+hardware/sim/*.build.log
+hardware/sim/logs/
+hardware/sim/vl_uvm/
+hardware/sim/*.log
+hardware/sim/*.vcd
+hardware/syn/lib/
+hardware/syn/build/
+hardware/syn/netlists/
+hardware/syn/orfs/results/
+hardware/syn/orfs/reports/

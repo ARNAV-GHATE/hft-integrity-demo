@@ -1,56 +1,91 @@
-# HFT model integrity demo (Week 2)
+# Bit-flip attacks and integrity defenses for an HFT inference model
 
-Bit-flip attacks on an INT8 trading model trained on FI-2010, and two integrity checks:
-CRC-32 (unkeyed) and SipHash-2-4 (keyed MAC).
+Six weeks, two parallel tracks:
 
-## Setup
+- **Software security** (`software/`): bit-flip attacks on an INT8 FI-2010 trading model, and the
+  defenses against them.
+- **Hardware and verification** (`hardware/`): an **Integrity Verification Unit (IVU)** in
+  SystemVerilog that checks every weight block with CRC-32 or SipHash-2-4, verified with UVM.
+
+The tracks don't depend on each other. Each has its own fallback inputs, so a slip in one never
+blocks the other. They do connect in two places when both are available:
+
+- `software/run_week4.py` exports its attack flip sets → `hardware/tb/vectors/` → **the UVM
+  attack-replay test checks the IVU against the same flips** the software experiments used.
+- `hardware` measures cycle counts → `hardware/results/latency_cycles.csv` → **the software
+  latency model (Week 5) uses the measured numbers** instead of its defaults.
+
+## What's in each week
+
+| Week | Software security | Hardware and verification |
+|---|---|---|
+| 1 | Data, models, backtest: `hft_demo/model.py` | IVU spec, verification plan (yours) |
+| 2 | Fault injector, T1 and T2, BFA check: `hft_demo/attacks.py`, `run_demo.py` | CRC-32 + SipHash RTL: `rtl/crc32_core.sv`, `rtl/siphash24_core.sv`; DPI-C model: `dpi/ivu_ref.c`; directed tests: `tb/cores/tb_cores.sv` |
+| 3 | Defenses D2, D3, D5, D7 + recovery: `hft_demo/defenses.py`, `run_week3.py` | AXI wrappers: `rtl/ivu_top.sv`; UVM environment: `tb/axil`, `tb/axis`, `tb/env` |
+| 4 | Directional and CRC-evading attacks (T3, T5 sweep, T6): `hft_demo/attacks_adv.py`, `run_week4.py` | Attack-replay + CRC-evading + random sequences: `tb/tests/ivu_seq_lib.sv`; assertions: `tb/sva/ivu_sva.sv` |
+| 5 | Latency model, timing tests, E6: `hft_demo/latency.py`, `run_week5.py` | Coverage closure, cycle-latency test, NanGate45 synthesis + OpenROAD config: `syn/` |
+| 6 | Statistics, figures, report: `hft_demo/stats.py`, `run_week6.py` → `results/report.md` | Regression + coverage report: `scripts/regress.py`; bug campaign: `scripts/bugs.py`; NVDLA study: `docs/nvdla_placement.md` |
+
+## Quick start
 
 ```bash
-pip install torch numpy pandas matplotlib
-# FI-2010 data (normalized "DecPre" version, ~56 MB zipped):
+# ---------------- software (Python 3.10+)
+cd software
+pip install -r requirements.txt
 git clone --depth 1 https://github.com/zcakhaa/DeepLOB-Deep-Convolutional-Neural-Networks-for-Limit-Order-Books dl
-unzip dl/data/data.zip -d data/
-python run_demo.py          # ~15 s after the first run; first run parses the text files (~2 min)
-python run_demo.py --fast   # shorter version for a recording
+unzip dl/data/data.zip -d data/            # 4 FI-2010 .txt files directly inside data/
+python run_demo.py      # Week 2   (~15 s after the first run)
+python run_week3.py     # Week 3   defenses + E1
+python run_week4.py     # Week 4   T3/T5/T6, E4/E5, exports hardware vectors
+python run_week5.py     # Week 5   latency model, timing, E6
+python run_week6.py     # Week 6   5 seeds, CIs, figures -> results/report.md
+
+# ---------------- hardware (Verilator >= 5.054 for UVM; or Questa/VCS/Xcelium)
+cd hardware/sim
+make vl_uvm             # fetch the Verilator-compatible UVM package (once)
+make cores              # Week 2 directed core tests
+make run TEST=ivu_full_test
+make regress            # all tests x 3 seeds -> results/regress_report.md, coverage_report.md
+make bugs               # bug-injection campaign -> results/bugs_report.md
+make latency            # -> results/latency_cycles.csv (read by software/run_week5.py)
+make synth              # Yosys + NanGate45 area (needs yosys + sv2v)
 ```
 
-Outputs go to `results/`: `results.json`, `flips_vs_f1.png`, and the cached FP32 weights `mlp_fp32.pt`.
+## Headline results (from the included runs)
 
-## What's in the code
+Software results were re-run on 4 Dec 2026 (`software/results/`). Hardware results are from the
+Verilator 5.054 run of 19 Nov 2026; rerun `make regress` to regenerate `hardware/results/`.
 
-| File | What it does |
-|---|---|
-| `hft_demo/model.py` | Loads FI-2010 (days 1–7 train, 8–10 test, horizon k = 50). Trains a 144-64-32-3 MLP, quantizes it to INT8 (each weight is an explicit two's-complement byte) and runs the backtest |
-| `hft_demo/attacks.py` | `FaultInjector` flips and logs single bits. T1 random flips. T2 progressive bit search (BFA, Rakin et al. 2019). T5 CRC compensation solved over GF(2) |
-| `hft_demo/integrity.py` | Per-block CRC-32 and SipHash-2-4 (checked against the official test vector). Reference tags are enrolled at load time and kept in trusted storage |
-| `run_demo.py` | Runs the seven stages and prints the results |
+**Software (FI-2010, INT8 MLP; `software/results/report.md`, 5 seeds)**
+- **H1:** the gradient-guided BFA collapses the model in a median of 6 flips (4/5 seeds). 100
+  random flips leave macro-F1 at 0.453 against 0.472 clean.
+- **H2/H3:** the directional attack T3 forces "buy before a fall" on 97.7% of falling inputs. The
+  stealthy T6 keeps 84% and evades D2 activation checks in 5/5 runs; the D7 pre-trade risk check
+  caught it in 5/5 in this run (an earlier run with a differently trained model evaded D7 in 4/5).
+- **H4:** the CRC-evading T5 costs 6.3× the flips (7.5× at 64 B blocks down to 2.3× at 4 KB). CRC-32
+  catches 0%, and SipHash-2-4 catches 100%.
+- **H5:** with load-time-only checks, a flip is used by ~1.2×10⁸ inferences per trading day. A 1 s
+  scrub cuts that to ~5,000, and inline store-and-forward cuts it to 0.
+- **H6:** SipHash store-and-forward fits a 1 µs budget only with ≥2 lanes on the MLP (4 for a
+  DeepLOB-size model), at ≤1 KB blocks.
 
-## Results from this run
+**Hardware (IVU; `hardware/results/`)**
+- Week 2 cores: 671 checks against the DPI-C model, 0 errors.
+- UVM regression: **20/20 runs pass**, with **100% functional coverage** in the full test and
+  ~10,600 scoreboard checks per run.
+- Replaying the software flip sets in RTL gives the same verdicts as Python. CRC-32 misses every
+  forged block and SipHash catches every one.
+- Bug-injection campaign: **4/4 injected RTL bugs detected**.
+- Measured: CRC-32 at W cycles/block, SipHash at 2W+6. NanGate45 area: CRC-32 1,447 µm², SipHash
+  10,161 µm² (7×).
 
-| Scenario | Accuracy | Macro-F1 | Backtest PnL | CRC-32 | SipHash-2-4 |
-|---|---|---|---|---|---|
-| Clean INT8 model | 48.2% | 0.470 | +1.81 | – | – |
-| T1, 1,000 random flips (mean of 5 seeds) | 39.1% | 0.372 | – | – | – |
-| T2 BFA, 25 flips | 25.2% | 0.134 | +0.00 | detects | detects |
-| T5 CRC-evading, 25 + 166 flips | 25.2% | 0.134 | +0.00 | **misses** | detects |
+## What was not run here
 
-- **Flips to failure:** the BFA needed 4 flips. Random flips never got there (more than 1,000 needed). This is H1.
-- **Evasion overhead against CRC:** 7.6× the flips, all in the two low-order bits of other weights. This is H4: CRC is linear, so it can be evaded. The keyed MAC can't be, because the attacker doesn't know the key.
-- Every BFA flip is a high-order bit, almost all of them the sign bit (bit 7), in the last two layers.
-
-## Honest limitations (say these if asked)
-
-- **The model is weak.** It sees one order-book snapshot (144 features), which is normal for FI-2010. The study measures damage relative to the clean model, not trading skill.
-- **The backtest is deliberately simple.** It holds one unit per prediction over the next 50 events, ignores fees and impact, and computes returns per stock. Returns are **drift-adjusted** (each stock's average move is subtracted), so always-long scores about 0. Without this, the stocks' upward drift would let a broken always-long model look better than the real one.
-- **The BFA is simplified.** It ranks bits by gradient and checks the top 10 candidates by actual loss. The ResNet-20 check against the published numbers is still to do.
-- **SipHash is pure Python here.** Timing numbers come later, from the RTL or the analytical model, not from this script.
-
-## Recording script (≈3 min)
-
-1. **Section 1:** "This is real FI-2010 data, quantized to INT8. Every weight is one byte, so 90,880 bits an attacker could flip."
-2. **Section 2:** "At load time I compute a CRC and a keyed SipHash tag for every 64-byte block and keep them in trusted storage."
-3. **Section 3:** "Random flips, like radiation upsets: even 1,000 flips leave the model working."
-4. **Section 4:** "A white-box attacker picks the flips by gradient. Four flips, almost all sign bits, and the model is worse than always guessing. Its trading edge is gone."
-5. **Section 5:** "Both checks catch a naive attacker."
-6. **Section 6:** "An attacker who knows I use CRC adds compensating flips in the low bits, solved as a linear system over GF(2). Same damage, CRC sees nothing, but SipHash still catches every block, because the attacker doesn't have the key. That's why a MAC needs a secret key."
-7. **Show `results/flips_vs_f1.png`.**
+- **OpenROAD place and route.** `hardware/syn/orfs/` has a ready `config.mk` and `constraint.sdc`,
+  and `make orfs` runs the flow in the official Docker image. The area numbers are from Yosys +
+  ABC mapped to the NanGate45 library, not from a placed design, so there are no post-route timing
+  figures yet.
+- **NVDLA integration.** `hardware/docs/nvdla_placement.md` is an analytical study grounded in
+  this project's measured cycle counts and areas. It is not a simulation.
+- **Commercial simulators.** Makefile targets for Questa, VCS and Xcelium exist, but only the
+  Verilator flow was executed.

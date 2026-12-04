@@ -1,0 +1,120 @@
+{
+  "analytical": {
+    "f_mhz": 250.0,
+    "budget_ns": 1000.0,
+    "source": "RTL-derived default cycle counts",
+    "h6": {
+      "MLP (this study) lanes=1": null,
+      "MLP (this study) lanes=2": 1024,
+      "MLP (this study) lanes=4": 1024,
+      "DeepLOB-size (~143 KB) lanes=1": null,
+      "DeepLOB-size (~143 KB) lanes=2": null,
+      "DeepLOB-size (~143 KB) lanes=4": 1024
+    }
+  },
+  "timing_ns": {
+    "model inference (batch 1)": {
+      "median": 37620.5,
+      "p99": 106420.32999999999
+    },
+    "D2 activation check": {
+      "median": 86121.0,
+      "p99": 162526.82999999996
+    },
+    "D3 CRC-32 full weight check": {
+      "median": 68865.5,
+      "p99": 110821.72
+    },
+    "D5 SipHash full weight check": {
+      "median": 7535481.0,
+      "p99": 7622070.1
+    },
+    "D7 risk check (5,000 orders)": {
+      "median": 2462737.0,
+      "p99": 3001866.6
+    }
+  },
+  "E6": [
+    {
+      "schedule": "inline",
+      "interval_s": null,
+      "forwarding": "store-and-forward",
+      "corrupted_mean": 0.0,
+      "corrupted_ci95": 0.0,
+      "pnl_loss": 0.0,
+      "added_ns": 40.0
+    },
+    {
+      "schedule": "inline",
+      "interval_s": null,
+      "forwarding": "cut-through",
+      "corrupted_mean": 1.0,
+      "corrupted_ci95": 0.0,
+      "pnl_loss": 1.3401915618633746e-05,
+      "added_ns": 8.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 0.001,
+      "forwarding": "-",
+      "corrupted_mean": 4.6558,
+      "corrupted_ci95": 0.030687616785928608,
+      "pnl_loss": 6.2396638737235e-05,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 0.01,
+      "forwarding": "-",
+      "corrupted_mean": 49.8418,
+      "corrupted_ci95": 0.4004483861673055,
+      "pnl_loss": 0.0006679755978808194,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 0.1,
+      "forwarding": "-",
+      "corrupted_mean": 496.99179999999996,
+      "corrupted_ci95": 6.469003008654742,
+      "pnl_loss": 0.006660642166752898,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 1.0,
+      "forwarding": "-",
+      "corrupted_mean": 5026.991799999999,
+      "corrupted_ci95": 58.868954924357034,
+      "pnl_loss": 0.06737131991916376,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 10.0,
+      "forwarding": "-",
+      "corrupted_mean": 50141.991799999996,
+      "corrupted_ci95": 244.62385658288875,
+      "pnl_loss": 0.6719987430538251,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "scrub",
+      "interval_s": 60.0,
+      "forwarding": "-",
+      "corrupted_mean": 296391.9917,
+      "corrupted_ci95": 1765.1489540678253,
+      "pnl_loss": 3.9722204628021935,
+      "added_ns": 0.0
+    },
+    {
+      "schedule": "load",
+      "interval_s": null,
+      "forwarding": "-",
+      "corrupted_mean": 116995611.83250001,
+      "corrupted_ci95": 877976.0215937843,
+      "pnl_loss": 1567.965317529593,
+      "added_ns": 0.0
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+data + model ready in 0.6s   clean INT8: acc  48.5%  F1 0.472  PnL   +1.845   failure line F1 <= 0.214
+
+============================================================================
+  1. Analytical added latency at 250 MHz  (RTL-derived default cycle counts)
+============================================================================
+
+MLP (this study): 11,360 weight bytes, stream time 5,680 ns
+ block |  CRC S&F |  SipHash S&F, lanes 1 / 2 / 4  |  buffer
+    64 |       40 |    10008*     2176*       40   |     64B
+   128 |       72 |     7904*     1140*       72   |    128B
+   256 |      136 |     6976*      676      136   |    256B
+   512 |      264 |     6704*      540      264   |    512B
+  1024 |      520 |     6952*      664      520   |   1024B
+  2048 |     1032* |     7320*     1104*     1032*   |   2048B
+  4096 |     2056* |     8272*     2092*     2056*   |   4096B
+
+DeepLOB-size (~143 KB): 143,000 weight bytes, stream time 71,500 ns
+ block |  CRC S&F |  SipHash S&F, lanes 1 / 2 / 4  |  buffer
+    64 |       40 |   125200*    26860*       40   |     64B
+   128 |       72 |    98456*    13488*       72   |    128B
+   256 |      136 |    85104*     6844*      136   |    256B
+   512 |      264 |    78664*     3624*      264   |    512B
+  1024 |      520 |    75560*     2200*      520   |   1024B
+  2048 |     1032* |    74392*     1872*     1032*   |   2048B
+  4096 |     2056* |    74576*     2476*     2056*   |   4096B
+
+added ns on the critical path; * = exceeds the 1000 ns budget. Cut-through adds 8 ns but detects only after use. Load-time and scrub schedules add 0 ns.
+
+H6 - largest block size where SipHash store-and-forward fits the budget:
+   MLP (this study) lanes=1          : none
+   MLP (this study) lanes=2          : 1024 B
+   MLP (this study) lanes=4          : 1024 B
+   DeepLOB-size (~143 KB) lanes=1    : none
+   DeepLOB-size (~143 KB) lanes=2    : none
+   DeepLOB-size (~143 KB) lanes=4    : 1024 B
+
+============================================================================
+  2. Timing tests: measured software cost per inference (Python, median of 200, 20 warm-up)
+============================================================================
+model inference (batch 1)        median       37.6 us   p99      106.4 us   (    1.0x inference)
+D2 activation check              median       86.1 us   p99      162.5 us   (    2.3x inference)
+D3 CRC-32 full weight check      median       68.9 us   p99      110.8 us   (    1.8x inference)
+D5 SipHash full weight check     median     7535.5 us   p99     7622.1 us   (  200.3x inference)
+D7 risk check (5,000 orders)     median     2462.7 us   p99     3001.9 us   (   65.5x inference)
+Python numbers show relative cost only; HFT-relevant numbers come from the hardware model above.
+
+============================================================================
+  3. E6: verification schedule vs exposure (flip lands after load-time check)
+============================================================================
+T2 damage: 1.34e-05 PnL units per corrupted inference; 10,000 inferences/s; one SipHash scrub pass = 15.7 us
+schedule    interval         forwarding |       corrupted inferences |  expected PnL loss | added ns
+inline             -  store-and-forward |              0.0 +/-     0.0 |             0.0000 |      40
+inline             -        cut-through |              1.0 +/-     0.0 |             0.0000 |       8
+scrub         0.001s                  - |              4.7 +/-     0.0 |             0.0001 |       0
+scrub          0.01s                  - |             49.8 +/-     0.4 |             0.0007 |       0
+scrub           0.1s                  - |            497.0 +/-     6.5 |             0.0067 |       0
+scrub             1s                  - |          5,027.0 +/-    58.9 |             0.0674 |       0
+scrub            10s                  - |         50,142.0 +/-   244.6 |             0.6720 |       0
+scrub            60s                  - |        296,392.0 +/- 1,765.1 |             3.9722 |       0
+load               -                  - |    116,995,611.8 +/- 877,976.0 |          1567.9653 |       0
+
+saved results/week5.json and results/latency_model.csv
